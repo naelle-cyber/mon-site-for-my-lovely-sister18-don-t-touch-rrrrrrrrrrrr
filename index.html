@@ -1,0 +1,1223 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pour Ma Grande Sœur 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --gold:#d4b15f;
+  --gold-light:#f4db9a;
+  --rose:#d18ca1;
+  --cream:#fdf7f0;
+  --dark:#12070d;
+  --glass:rgba(255,255,255,0.07);
+  --border:rgba(212,177,95,0.25);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--dark);
+  color:var(--cream);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+::selection{
+  background:var(--gold);
+  color:black;
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100;
+  display:none;
+  justify-content:center;
+  gap:0.8rem;
+  padding:1rem;
+  backdrop-filter:blur(10px);
+  background:linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+}
+
+nav button{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--gold-light);
+  padding:0.7rem 1.2rem;
+  border-radius:50px;
+  cursor:pointer;
+  font-size:0.75rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  transition:0.3s;
+}
+
+nav button:hover,
+.active-nav{
+  background:var(--gold);
+  color:black;
+}
+
+/* ========================= */
+/* BOUTON MUSIQUE */
+/* ========================= */
+
+#musicToggle{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+  border:none;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(212,177,95,0.25);
+  color:var(--gold-light);
+  padding:0.9rem 1.2rem;
+  border-radius:50px;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:0.8rem;
+}
+
+#musicToggle:hover{
+  transform:translateY(-3px);
+  background:rgba(212,177,95,0.15);
+}
+
+/* ========================= */
+/* PAGES */
+/* ========================= */
+
+.page{
+  min-height:100vh;
+  display:none;
+  position:relative;
+  z-index:1;
+}
+
+.page.active{
+  display:flex;
+  flex-direction:column;
+}
+
+.page-header{
+  text-align:center;
+  margin-bottom:4rem;
+}
+
+.page-header h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,6vw,5rem);
+  font-weight:300;
+  color:var(--gold-light);
+}
+
+.page-header p{
+  margin-top:1rem;
+  color:var(--rose);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  font-size:0.8rem;
+}
+
+.line{
+  width:100px;
+  height:1px;
+  margin:1rem auto;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+
+/* ========================= */
+/* PAGE 1 */
+/* ========================= */
+
+#page1{
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:2rem;
+  overflow:hidden;
+}
+
+.hero-video-wrap{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:-2;
+}
+
+.hero-video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+
+  filter:
+  brightness(0.25)
+  contrast(1.05)
+  blur(1px);
+
+  animation:slowZoom 20s ease-in-out infinite alternate;
+}
+
+#page1::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at center,
+  rgba(70,20,35,0.2) 0%,
+  rgba(0,0,0,0.82) 75%);
+  z-index:-1;
+}
+
+.hero-photo{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+  margin-bottom:2rem;
+  box-shadow:0 0 50px rgba(212,177,95,0.3);
+  animation:float 6s ease-in-out infinite;
+}
+
+.intro{
+  max-width:700px;
+}
+
+.intro-small{
+  color:var(--rose);
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  margin-bottom:1rem;
+}
+
+.intro h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,8vw,6rem);
+  font-weight:300;
+  line-height:1.1;
+  color:var(--gold-light);
+}
+
+.intro p{
+  margin-top:2rem;
+  line-height:1.9;
+  color:rgba(255,255,255,0.85);
+}
+
+.enter-btn{
+  margin-top:3rem;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  border:none;
+  color:white;
+  padding:1rem 2.5rem;
+  border-radius:50px;
+  cursor:pointer;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  transition:0.3s;
+}
+
+.enter-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 40px rgba(212,177,95,0.3);
+}
+
+/* ========================= */
+/* PAGE 2 */
+/* ========================= */
+
+#page2{
+  padding:7rem 1.5rem 4rem;
+}
+
+.timeline{
+  max-width:900px;
+  margin:auto;
+  position:relative;
+}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+}
+
+.memory{
+  display:flex;
+  align-items:center;
+  gap:2rem;
+  margin-bottom:5rem;
+}
+
+.memory:nth-child(even){
+  flex-direction:row-reverse;
+}
+
+.year{
+  min-width:120px;
+  text-align:center;
+}
+
+.year span{
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  padding:0.6rem 1.2rem;
+  border-radius:50px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;
+}
+
+ .memory-card{
+  flex:1;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+  padding-bottom:1rem;
+}
+
+ .memory-card img,
+.memory-card video{
+  width:100%;
+  max-height:500px;
+  object-fit:contain;
+  display:block;
+  transition:0.5s;
+  background:black;
+}
+
+.memory-card:hover img,
+.memory-card:hover video{
+  transform:scale(1.03);
+}
+
+.memory-text{
+  padding:1.5rem;
+}
+
+.memory-text h3{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold-light);
+  font-size:1.7rem;
+  margin-bottom:1rem;
+}
+
+.memory-text p{
+  line-height:1.8;
+  color:rgba(255,255,255,0.8);
+}
+
+.memory-card img{
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.memory-card video{
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* Ajustement mobile */
+
+@media(max-width:700px){
+
+.memory-card img,
+.memory-card video{
+  max-height:350px;
+}
+
+}
+
+/* ========================= */
+/* PAGE 3 */
+/* ========================= */
+
+#page3{
+  padding:7rem 1.5rem 4rem;
+}
+
+.truth-grid{
+  max-width:1000px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:2rem;
+}
+
+.truth-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:2rem;
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+}
+
+.truth-card:hover{
+  transform:translateY(-6px);
+}
+
+.truth-card span{
+  font-size:2rem;
+}
+
+.truth-card h3{
+  margin-top:1rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;
+  color:var(--gold-light);
+}
+
+.truth-card p{
+  margin-top:1rem;
+  line-height:1.8;
+  color:rgba(255,255,255,0.8);
+}
+
+/* ========================= */
+/* PAGE 4 */
+/* ========================= */
+
+#page4{
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:7rem 1.5rem;
+}
+
+.envelope{
+  width:220px;
+  height:150px;
+  border-radius:18px;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  margin:auto;
+  cursor:pointer;
+  position:relative;
+  transition:0.4s;
+  box-shadow:0 20px 60px rgba(212,177,95,0.3);
+}
+
+.envelope:hover{
+  transform:scale(1.05);
+}
+
+.envelope::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-top:75px solid rgba(255,255,255,0.2);
+}
+
+.envelope span{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-30%);
+  font-size:3rem;
+}
+
+.letter{
+  display:none;
+  max-width:700px;
+  margin-top:3rem;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:3rem;
+  text-align:left;
+  backdrop-filter:blur(14px);
+}
+
+.letter h3{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;
+  color:var(--gold-light);
+  margin-bottom:2rem;
+}
+
+.letter p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;
+  line-height:2;
+  margin-bottom:1.5rem;
+}
+
+.signature{
+  text-align:right;
+  margin-top:2rem;
+  color:var(--gold-light);
+  font-size:1.5rem;
+}
+
+.final-line{
+  text-align:center;
+  margin-top:2rem;
+  color:var(--rose);
+}
+
+.btn{
+  margin-top:2rem;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  border:none;
+  color:white;
+  padding:1rem 2.2rem;
+  border-radius:50px;
+  cursor:pointer;
+}
+
+/* ========================= */
+/* CONFETTI */
+/* ========================= */
+
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-20px;
+  z-index:999;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-15px);
+  }
+}
+
+@keyframes slowZoom{
+  from{
+    transform:scale(1.05);
+  }
+  to{
+    transform:scale(1.12);
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:700px){
+
+.memory,
+.memory:nth-child(even){
+  flex-direction:column;
+}
+
+.timeline::before{
+  display:none;
+}
+
+.hero-photo{
+  width:180px;
+  height:180px;
+}
+
+.intro h1{
+  font-size:3rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSIQUE -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PARTICULES -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <button onclick="showPage(1)" id="nav1" class="active-nav">Accueil</button>
+  <button onclick="showPage(2)" id="nav2">Souvenirs</button>
+  <button onclick="showPage(3)" id="nav3">Pour Toi</button>
+  <button onclick="showPage(4)" id="nav4">Lettre</button>
+</nav>
+
+<!-- BOUTON MUSIQUE -->
+<button id="musicToggle" onclick="toggleMusic()">
+🎵 Musique
+</button>
+
+<!-- ========================= -->
+<!-- PAGE 1 -->
+<!-- ========================= -->
+
+<section class="page active" id="page1">
+
+<div class="hero-video-wrap">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="intro-video1.mp4" type="video/mp4">
+  </video>
+</div>
+
+<img src="intro-photo.jpeg" class="hero-photo">
+
+<div class="intro">
+
+<div class="intro-small">
+POUR UNE PERSONNE UNIQUE
+</div>
+
+<h1>
+Est-ce bien toi,<br>
+Atanie😂?
+</h1>
+
+<p>
+Ce site n’a été créé que pour une seule personne.<br><br>
+
+Une personne qui a illuminé ma vie depuis toujours.<br><br>
+
+Chaque souvenir ici est réel.<br>
+Chaque mot vient du cœur.<br><br>
+
+Aujourd’hui,
+je voulais simplement te rappeler
+à quel point tu comptes pour moi.
+</p>
+
+<button class="enter-btn" onclick="enterSite()">
+Entrer dans nos souvenirs ✨
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PAGE 2 -->
+<!-- ========================= -->
+
+<section class="page" id="page2">
+
+<div class="page-header">
+<h2>Nos souvenirs</h2>
+<div class="line"></div>
+<p>Chaque instant avec toi compte</p>
+</div>
+
+<div class="timeline">
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<img src="photo1.jpeg">
+
+<div class="memory-text">
+ 
+<p>
+ Grandir à tes cotés a été la chose la plus formidable de toute ma vie!
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video1.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ 
+  E ou k pi konn gouye ke tout moun 🤣🤣🤣
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video2.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ Shake it mamaaaaaaa 💅🏼👌🏻
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video6.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ Ce jour là j'ai été heureuse de te voir avec un sourire radieux sur ton visage! <br>
+ Kèm kontan lè kèw kontan 🥺🥹
+</p>
+</div>
+
+</div>
+
+</div>
+
+ 
+
+ <div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video3.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ Pase tan avèw manke m, souri nou yo, pès ou yo, chak ti detay ki konn rann moman yo spesyal!
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video5.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ J'aimerais que tu retrouves cette joie de vivre,cette énergie qui te rend unique 😇
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video8.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ Ou renmen konpa men  malerezman konpa pa vle w 😅😅😅
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video7.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ Anba mizè pouw resi fè yon videyo tiktok avèm 😒😏
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="memory">
+
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<video controls muted loop>
+  <source src="video4.mp4" type="video/mp4">
+</video>
+
+<div class="memory-text">
+ 
+<p>
+ Tu es sublime, rayonnante, mignonne , tu es la reine que tu penses être. 👸🏻
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="memory">
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<img src="photo3.jpeg">
+
+<div class="memory-text">
+ 
+<p>
+   Tu fais toujours de ton mieux pour me rendre heuereuse, tu es la meilleure grande sœur du monde.<br>
+ J'ai pensé à tout les cadeaux que je pourrais t'offrir, malheureusement il n'y a pas de meilleur cadeau  
+ que de m'avoir comme petite sœur 😌.
+</p>
+</div>
+</div>
+</div>
+
+<div class="memory">
+<div class="year">
+ 
+</div>
+
+<div class="memory-card">
+
+<img src="photo4.jpeg">
+
+<div class="memory-text">
+ 
+<p>
+   Fière de la femme que tu es devenue !                                
+</p>
+</div>
+</div>
+</div>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PAGE 3 -->
+<!-- ========================= -->
+
+<section class="page" id="page3">
+
+<div class="page-header">
+<h2>Ce que tu représentes pour moi</h2>
+<div class="line"></div>
+<p>Quelques vérités que je ne dis pas assez</p>
+</div>
+
+<div class="truth-grid">
+
+<div class="truth-card">
+<span>🌙</span>
+<h3>Mon refuge</h3>
+<p>
+ Tu me soutiens toujours, tu sais toujours comment prendre soin de moi, tes conseils sont les meilleurs.
+</p>
+</div>
+
+<div class="truth-card">
+<span>👑</span>
+<h3>Ma fierté</h3>
+<p>
+Te voir devenir cette femme forte
+est l'une des choses qui m'inspire le plus et qui me rend très fière de toi.
+</p>
+</div>
+
+ 
+
+<div class="truth-card">
+<span>💛</span>
+<h3>Une partie de moi</h3>
+<p>
+Peu importe où la vie nous emmène,
+tu resteras toujours une partie de mon cœur.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PAGE 4 -->
+<!-- ========================= -->
+
+<section class="page" id="page4">
+
+<div class="page-header">
+<h2>Une lettre pour toi</h2>
+<div class="line"></div>
+<p>Ouvre l’enveloppe 💌</p>
+</div>
+
+<div class="envelope" onclick="openLetter()">
+<span>💌</span>
+</div>
+
+<div class="letter" id="letter">
+
+<h3>Ma grande sœur,</h3>
+
+<p>
+Tu fais partie de ces rares personnes
+qui deviennent une partie de notre âme.
+</p>
+
+<p>
+Merci pour ta présence,
+ta patience,
+et ton amour.
+</p>
+
+<p>
+Tu as toujours été une lumière dans ma vie.
+</p>
+
+<p>
+Aujourd’hui,
+je voulais simplement que tu voies
+ce que moi je vois quand je pense à toi :
+une femme exceptionnelle.
+</p>
+
+<p>
+Joyeux anniversaire à la meilleure grande sœur du monde. ✨
+</p>
+
+<div class="signature">
+—  Ta petite sœur adorée💛
+</div>
+
+<div class="final-line">
+Peu importe où la vie nous emmène…
+tu resteras toujours une partie de mon cœur.
+</div>
+
+<center>
+<button class="btn" onclick="confetti()">
+Célébrer 🎉
+</button>
+</center>
+
+</div>
+
+</section>
+
+<script>
+
+/* ========================= */
+/* PARTICULES */
+/* ========================= */
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+function resize(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resize();
+
+window.addEventListener('resize', resize);
+
+let particles = [];
+
+for(let i=0;i<90;i++){
+
+  particles.push({
+    x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,
+    r:Math.random()*2,
+    vx:(Math.random()-0.5)*0.4,
+    vy:(Math.random()-0.5)*0.4
+  });
+
+}
+
+function animate(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if(p.x < 0) p.x = canvas.width;
+    if(p.x > canvas.width) p.x = 0;
+
+    if(p.y < 0) p.y = canvas.height;
+    if(p.y > canvas.height) p.y = 0;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = 'rgba(212,177,95,0.5)';
+    ctx.fill();
+
+  });
+
+  requestAnimationFrame(animate);
+
+}
+
+animate();
+
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
+
+function showPage(n){
+
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.remove('active-nav');
+  });
+
+  document.getElementById('page'+n).classList.add('active');
+  document.getElementById('nav'+n).classList.add('active-nav');
+
+  window.scrollTo(0,0);
+
+}
+
+/* ========================= */
+/* ENTRÉE */
+/* ========================= */
+
+function enterSite(){
+
+  document.getElementById('nav').style.display = 'flex';
+
+  const music = document.getElementById('music');
+
+  music.volume = 0;
+
+  music.play().catch(()=>{});
+
+  let fade = setInterval(()=>{
+
+    if(music.volume < 0.4){
+
+      music.volume += 0.02;
+
+    } else {
+
+      clearInterval(fade);
+
+    }
+
+  },200);
+
+  showPage(2);
+
+}
+
+/* ========================= */
+/* MUSIQUE */
+/* ========================= */
+
+function toggleMusic(){
+
+  const music = document.getElementById('music');
+
+  if(music.paused){
+
+    music.play();
+
+    document.getElementById('musicToggle')
+    .innerHTML = '🎵 Musique';
+
+  } else {
+
+    music.pause();
+
+    document.getElementById('musicToggle')
+    .innerHTML = '🔇 Silence';
+
+  }
+
+}
+
+/* ========================= */
+/* LETTRE */
+/* ========================= */
+
+function openLetter(){
+
+  document.getElementById('letter').style.display = 'block';
+
+  confetti();
+
+}
+
+/* ========================= */
+/* CONFETTI */
+/* ========================= */
+
+function confetti(){
+
+  const colors = [
+    '#d4b15f',
+    '#f4db9a',
+    '#d18ca1',
+    '#ffffff'
+  ];
+
+  for(let i=0;i<160;i++){
+
+    const c = document.createElement('div');
+
+    c.className = 'confetti';
+
+    c.style.left = Math.random()*100 + 'vw';
+
+    c.style.background =
+    colors[Math.floor(Math.random()*colors.length)];
+
+    c.style.animationDuration =
+    (Math.random()*3+2)+'s';
+
+    c.style.width =
+    (Math.random()*10+5)+'px';
+
+    c.style.height =
+    (Math.random()*10+5)+'px';
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+      c.remove();
+    },5000);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
